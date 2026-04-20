@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diamond NV Maser | Theoretical Framework</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- MathJax for LaTeX equations -->
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0a2a 0%, #0a0a3a 100%);
+            color: #e0e0e0;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1a3a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4a4a8a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6a6aaa;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 42, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(100, 100, 200, 0.3);
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00d4ff, #7b2cbf);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        .nav-links a {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover {
+            color: #00d4ff;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            background: radial-gradient(circle at 50% 0%, #0f0f3a, #0a0a2a);
+        }
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff, #00d4ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+        .hero .subtitle {
+            font-size: 1.2rem;
+            color: #aaa;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(0, 212, 255, 0.15);
+            border: 1px solid #00d4ff;
+            border-radius: 50px;
+            padding: 0.5rem 1.2rem;
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+            color: #00d4ff;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Equation Cards */
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 2rem 0 1rem;
+            border-left: 4px solid #00d4ff;
+            padding-left: 1rem;
+        }
+        .equation-card {
+            background: rgba(20, 20, 60, 0.6);
+            backdrop-filter: blur(5px);
+            border-radius: 20px;
+            padding: 1.8rem;
+            margin-bottom: 1.8rem;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        .equation-card:hover {
+            transform: translateY(-5px);
+            border-color: #00d4ff;
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.1);
+        }
+        .equation-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #00d4ff;
+            margin-bottom: 0.5rem;
+        }
+        .equation-ref {
+            font-size: 0.85rem;
+            color: #aaa;
+            margin-bottom: 1rem;
+        }
+        .equation {
+            background: #0a0a2a;
+            padding: 1rem;
+            border-radius: 12px;
+            overflow-x: auto;
+            font-size: 1rem;
+            margin: 1rem 0;
+            text-align: center;
+        }
+        .equation-description {
+            color: #ccc;
+            margin-top: 0.8rem;
+            padding-left: 1rem;
+            border-left: 3px solid #00d4ff;
+        }
+        .term-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .term-item {
+            background: rgba(0, 212, 255, 0.1);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        /* Insight Grid */
+        .insight-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .insight-card {
+            background: rgba(20, 20, 60, 0.6);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+        }
+        .insight-card i {
+            font-size: 2rem;
+            color: #00d4ff;
+            margin-bottom: 1rem;
+        }
+        .insight-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        .insight-card p {
+            font-size: 0.9rem;
+            color: #bbb;
+        }
+
+        /* Table */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 2rem 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(20, 20, 60, 0.6);
+            border-radius: 16px;
+        }
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+        }
+        th {
+            background: rgba(0, 212, 255, 0.15);
+            color: #00d4ff;
+            font-weight: 600;
+        }
+        tr:hover {
+            background: rgba(0, 212, 255, 0.05);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid rgba(100, 100, 200, 0.3);
+            margin-top: 3rem;
+            color: #888;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .navbar {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            .nav-links {
+                gap: 1rem;
+            }
+            .equation {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo"><i class="fas fa-gem"></i> NV Maser Theory</div>
+        <div class="nav-links">
+            <a href="#tavis">Tavis-Cummings</a>
+            <a href="#lindblad">Lindblad</a>
+            <a href="#bloch">Optical-Bloch</a>
+            <a href="#cooperativity">Cooperativity</a>
+            <a href="#noise">Thermal Noise</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-badge"><i class="fas fa-atom"></i> Diamond NV Center Maser</div>
+        <h1>From Tavis-Cummings to Maser Threshold</h1>
+        <div class="subtitle">The equations that make room-temperature, continuous-wave diamond masers work — explained with clarity and precision.</div>
+    </section>
+
+    <div class="container">
+        <!-- Introduction -->
+        <div style="text-align: center; margin-bottom: 2rem;">
+            <p style="font-size: 1.1rem; max-width: 900px; margin: 0 auto;">
+                Most people see a maser and think <em>"old technology from the 1950s"</em>. But the <strong>2018 diamond NV‑center maser</strong> changed everything — 
+                <strong>continuous‑wave, room‑temperature, chip‑scale.</strong> Behind it lies a compact set of quantum equations that every researcher must know cold.
+            </p>
+        </div>
+
+        <!-- ==================== TAVIS-CUMMINGS ==================== -->
+        <div id="tavis">
+            <h2 class="section-title"><i class="fas fa-square-root-alt"></i> 1. Tavis-Cummings Hamiltonian</h2>
+            <div class="equation-card">
+                <div class="equation-title">Tavis-Cummings Hamiltonian</div>
+                <div class="equation-ref">Equation 1 — Zollitsch & Breeze 2025</div>
+                <div class="equation">
+                    $$ \hat{H} = \hbar\omega_c \hat{a}^\dagger\hat{a} \;+\; \frac{1}{2}\hbar\omega_s \sum_{j=1}^{N} \hat{\sigma}_z^j \;+\; \hbar g \sum_{j=1}^{N} (\hat{\sigma}_+^j \hat{a} + \hat{a}^\dagger \hat{\sigma}_-^j) $$
+                </div>
+                <div class="equation-description">
+                    <strong>Physical meaning:</strong> Cavity energy + Spin energy + Interaction term.
+                    <span style="color: #00d4ff;">\( \hat{a}^\dagger\hat{\sigma}_- \)</span> is the <strong>MASER emission term</strong> — spin drops, photon is born.
+                </div>
+                <div class="term-list">
+                    <span class="term-item">\( \hat{a}^\dagger\hat{a} \) → Photon number</span>
+                    <span class="term-item">\( \hat{\sigma}_z \) → Population inversion</span>
+                    <span class="term-item">\( \hat{a}^\dagger \) → Creation operator († = creation)</span>
+                    <span class="term-item">\( \hat{\sigma}_- \) → Spin lowering operator</span>
+                    <span class="term-item">\( g \) → Single-spin-photon coupling rate</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== LINDBLAD ==================== -->
+        <div id="lindblad">
+            <h2 class="section-title"><i class="fas fa-chalkboard-teacher"></i> 2. Lindblad Master Equation</h2>
+            <div class="equation-card">
+                <div class="equation-title">Lindblad Master Equation</div>
+                <div class="equation">
+                    $$ \dot{\rho} = \frac{1}{i\hbar}[\hat{H},\rho] + \mathcal{L}[\rho] $$
+                    $$ \mathcal{L}[\rho] = \mathcal{L}_c[\rho] + \mathcal{L}_{ph}[\rho] + \mathcal{L}_s[\rho] + \mathcal{L}_w[\rho] $$
+                </div>
+                <div class="equation-description">
+                    Real laboratory systems have losses. The Liouvillian \( \mathcal{L} \) captures:
+                </div>
+                <div class="term-list">
+                    <span class="term-item">\( \mathcal{L}_c \) → Cavity decay (κ = ω/Q)</span>
+                    <span class="term-item">\( \mathcal{L}_{ph} \) → Spin-lattice relaxation (T₁)</span>
+                    <span class="term-item">\( \mathcal{L}_s \) → Spin dephasing (γ_⊥)</span>
+                    <span class="term-item">\( \mathcal{L}_w \) → Optical pumping (532 nm laser)</span>
+                </div>
+                <div class="equation-description" style="margin-top: 1rem;">
+                    💡 <strong>Design insight:</strong> Use sapphire substrate (loss tangent ~10⁻⁵) instead of FR4 → κ drops 2000× → Q increases dramatically.
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== OPTICAL-BLOCH ==================== -->
+        <div id="bloch">
+            <h2 class="section-title"><i class="fas fa-waveform"></i> 3. Optical-Bloch Equations</h2>
+            <div class="equation-card">
+                <div class="equation-title">Optical-Bloch Equations (Mean-field + Collective spins \( \hat{S}_\pm = N\hat{\sigma}_\pm \))</div>
+                <div class="equation">
+                    $$ \langle\dot{a}\rangle = -(i\omega_c+\kappa)\langle a\rangle - ig\langle S_-\rangle $$
+                    $$ \langle\dot{S}_-\rangle = -(i\omega_s+\gamma_\perp)\langle S_-\rangle + ig\langle a\rangle\langle S_z\rangle $$
+                    $$ \langle\dot{S}_z\rangle = wN - (w+\gamma)\langle S_z\rangle - 2ig\bigl(\langle S_+\rangle\langle a\rangle - \langle a^\dagger\rangle\langle S_-\rangle\bigr) $$
+                </div>
+                <div class="equation-description">
+                    <strong>Steady-state cavity field:</strong>
+                    $$ \langle a\rangle = \frac{-ig\langle S_-\rangle}{\kappa + i(\omega_c-\omega)} $$
+                </div>
+                <div class="equation-description" style="margin-top: 0.5rem;">
+                    ✅ Maximised when: More spins emitting → larger \( g\langle S_-\rangle \)<br>
+                    ✅ High-Q cavity → smaller κ<br>
+                    ✅ Exact resonance → \( \omega_c = \omega_s \)
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== COOPERATIVITY ==================== -->
+        <div id="cooperativity">
+            <h2 class="section-title"><i class="fas fa-chart-line"></i> 4. Cooperativity & Maser Threshold</h2>
+            <div class="equation-card">
+                <div class="equation-title">Collective Cooperativity</div>
+                <div class="equation">
+                    $$ C = \frac{Ng^2}{\kappa\gamma_\perp(1+\Delta^2)} \qquad \text{where} \qquad \Delta = \frac{\omega_c - \omega_s}{\gamma_\perp} $$
+                </div>
+                <div class="equation-description">
+                    <strong>Masing condition:</strong> \( C > 1 \)
+                </div>
+                <div class="term-list">
+                    <span class="term-item">\( N \) → Number of NV centres (density × volume)</span>
+                    <span class="term-item">\( g \propto 1/\sqrt{V_m} \) → Minimise magnetic mode volume</span>
+                    <span class="term-item">\( \kappa = \omega_c/Q \) → Maximise Q (sapphire substrate)</span>
+                    <span class="term-item">\( \gamma_\perp \) → Spin dephasing (isotopic purity)</span>
+                </div>
+                <div class="equation-description" style="margin-top: 1rem;">
+                    🎯 <strong>Interview answer:</strong> “I focus on \( g^2/\kappa \) because spin ensemble properties are material-limited. 
+                    Minimising \( V_m \) directly maximises \( g \). In my planar resonator design, I would use CST Studio to tightly confine the B₁ field 
+                    just around the diamond — boosting \( g^2/\kappa \) and pushing \( C \) well above 1.”
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== THERMAL NOISE ==================== -->
+        <div id="noise">
+            <h2 class="section-title"><i class="fas fa-temperature-high"></i> 5. Bose-Einstein Thermal Noise</h2>
+            <div class="equation-card">
+                <div class="equation-title">Mean Thermal Photon Number</div>
+                <div class="equation">
+                    $$ \bar{n} = \frac{1}{\exp(\hbar\omega_c/k_B T) - 1} $$
+                </div>
+                <div class="equation-description">
+                    At room temperature \( T = 300\,K \) and \( \nu = 2.87\,GHz \):
+                    $$ \frac{\hbar\omega_c}{k_B T} \approx 4.6 \times 10^{-4} \ll 1 \quad \Rightarrow \quad \bar{n} \approx \frac{k_B T}{\hbar\omega_c} \approx 2170 \ \text{thermal photons per mode!} $$
+                </div>
+                <div class="equation-description" style="margin-top: 1rem;">
+                    🔥 This is why room-temperature microwave masers are so hard — the signal must overcome a background of ~2000 noise photons.
+                    The Lindblad term \( \kappa\bar{n}\mathcal{D}[\hat{a}^\dagger]\rho \) literally adds thermal photons into the cavity.
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== KEY INSIGHTS ==================== -->
+        <h2 class="section-title"><i class="fas fa-lightbulb"></i> Key Insights & Takeaways</h2>
+        <div class="insight-grid">
+            <div class="insight-card">
+                <i class="fas fa-gem"></i>
+                <h3>Maser Gain</h3>
+                <p>\( \hat{a}^\dagger\hat{\sigma}_- \) tells you where the gain comes from — spin drops, photon is born.</p>
+            </div>
+            <div class="insight-card">
+                <i class="fas fa-microchip"></i>
+                <h3>High-Q Design</h3>
+                <p>Sapphire substrate → 2000× lower loss → higher Q → lower κ.</p>
+            </div>
+            <div class="insight-card">
+                <i class="fas fa-compress-alt"></i>
+                <h3>Mode Volume</h3>
+                <p>\( g \propto 1/\sqrt{V_m} \) → Tight B₁ confinement directly boosts coupling.</p>
+            </div>
+            <div class="insight-card">
+                <i class="fas fa-chart-simple"></i>
+                <h3>Cooperativity</h3>
+                <p>\( C = Ng^2/(\kappa\gamma_\perp) \) → Your single-number threshold for masing.</p>
+            </div>
+            <div class="insight-card">
+                <i class="fas fa-fire"></i>
+                <h3>Thermal Noise</h3>
+                <p>\( \bar{n} \approx 2170 \) → Why it took until 2018 to work at room temperature.</p>
+            </div>
+            <div class="insight-card">
+                <i class="fas fa-calculator"></i>
+                <h3>Resonance Condition</h3>
+                <p>\( \omega_c = \omega_s \) → Maximise cavity field amplitude.</p>
+            </div>
+        </div>
+
+        <!-- ==================== SUMMARY TABLE ==================== -->
+        <h2 class="section-title"><i class="fas fa-table"></i> Summary: Equations & What They Tell You</h2>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr><th>Equation</th><th>Physical Meaning</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>\( \hat{a}^\dagger\hat{\sigma}_- \)</td><td>Where the maser gain comes from</td></tr>
+                    <tr><td>\( \mathcal{L}_c \) & \( \mathcal{L}_{ph} \)</td><td>Why you need high-Q and clean diamond</td></tr>
+                    <tr><td>\( \langle a\rangle = \frac{-ig\langle S_-\rangle}{\kappa + i(\omega_c-\omega)} \)</td><td>How to maximise output power</td></tr>
+                    <tr><td>\( C = Ng^2/(\kappa\gamma_\perp) \)</td><td>Your single‑number threshold (\( C > 1 \))</td></tr>
+                    <tr><td>\( \bar{n} \approx 2170 \)</td><td>Why it took until 2018 to work at RT</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ==================== GRATITUDE ==================== -->
+        <div style="background: rgba(0, 212, 255, 0.05); border-radius: 20px; padding: 2rem; margin-top: 2rem; text-align: center;">
+            <i class="fas fa-heart" style="color: #ff6b6b;"></i>
+            <p style="margin-top: 1rem;">Huge thanks to <strong>Dr. Zollitsch</strong> and the Imperial College team (Breeze et al. 2018) for the beautiful experimental work, and to <strong>Shahariar Ryehan</strong> for signal processing & numerical implementation.</p>
+            <div style="margin-top: 1.5rem;">
+                <a href="#" style="background: #00d4ff; color: #0a0a2a; padding: 0.8rem 2rem; border-radius: 50px; text-decoration: none; font-weight: bold;">Connect on LinkedIn <i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p><i class="fas fa-gem"></i> Diamond NV Maser — Theoretical Framework | Built with Python, Matplotlib, and Quantum Mechanics</p>
+        <p style="margin-top: 0.5rem;">#QuantumTechnology #DiamondMaser #NVCenters #Lindblad #TavisCummings #Cooperativity</p>
+    </footer>
+
+</body>
+</html>
